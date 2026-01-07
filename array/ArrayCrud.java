@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class ArrayCrud
+public class ArrayCRUD
 {
 
     // Function to add an element at the end of the array
@@ -105,3 +105,4 @@ public class ArrayCrud
         }
     }
 }
+

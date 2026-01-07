@@ -1,150 +1,62 @@
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class ArrayManipulation {
-    
-    // Function to find the maximum element in the array
-    public static int findMax(int[] arr) 
-    {
-        int max = arr[0];
-        for (int i = 1; i < arr.length; i++) 
-        {
-            if (arr[i] > max) 
-            {
-                max = arr[i];
-            }
-        }
-        return max;
-    }
 
-    // Function to find the minimum element in the array
-    public static int findMin(int[] arr) 
-    {
-        int min = arr[0];
-        for (int i = 1; i < arr.length; i++) 
-        {
-            if (arr[i] < min) 
-            {
-                min = arr[i];
-            }
-        }
-        return min;
-    }
+    public static void main(String[] args) {
 
-    // Function to calculate the sum of all elements in the array
-    public static int calculateSum(int[] arr) 
-    {
-        int sum = 0;
-        for (int i = 0; i < arr.length; i++) 
-        {
-            sum = sum + arr[i];
-        }
-        return sum;
-    }
-
-    // Function to calculate the average of all elements in the array
-    public static double calculateAverage(int[] arr) 
-    {
-        int sum = calculateSum(arr);
-        return (double) sum / arr.length;
-    }
-
-    // Function to reverse the array
-    public static void reverseArray(int[] arr) 
-    {
-        int start = 0, end = arr.length - 1;
-        while (start < end) 
-        {
-            int temp = arr[start];
-            arr[start] = arr[end];
-            arr[end] = temp;
-            start++;
-            end--;
-        }
-    }
-
-    // Function to sort the array (ascending order)
-    public static void sortArray(int[] arr) 
-    {
-        Arrays.sort(arr);
-    }
-
-    // functin to search element using linear search
-    public static boolean searchElement(int[] arr, int key)
-    {
-        for(int i=0; i<arr.length; i++)
-        {
-            if(arr[i] == key)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    // function to get the occurrence(positin) of given element
-    public static int countOccurences(int[] arr, int key)
-    {
-        int count = 0;
-        for(int i=0; i<arr.length; i++)
-        {
-            if(arr[i] == key)
-            {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    public static void main(String[] args) 
-    {
         Scanner sc = new Scanner(System.in);
 
-        // Get size of array
-        System.out.print("Enter size of Array: ");
+        System.out.print("Enter size of array: ");
         int n = sc.nextInt();
 
-        // Declaration of array
-        int arr[] = new int[n];
+        // Create array - name arr
+        int[] arr = new int[n];
 
-        // Input elements of array
-        System.out.print("Enter elements: ");
+        // Insert elements
+        System.out.println("Enter " + n + " elements:");
         for (int i = 0; i < n; i++) {
             arr[i] = sc.nextInt();
         }
 
-        // Print elements of array
-        System.out.print("Array elements are: ");
+        // Display elements
+        System.out.println("Array Elements are:");
         for (int i = 0; i < n; i++) {
             System.out.print(arr[i] + " ");
         }
         System.out.println();
 
-        // Calling array functions and printing the results
-        System.out.println("Maximum element: " + findMax(arr));
-        System.out.println("Minimum element: " + findMin(arr));
-        System.out.println("Sum of elements: " + calculateSum(arr));
-        System.out.println("Average of elements: " + calculateAverage(arr));
-
-        // call reverse function
-        reverseArray(arr);
-        System.out.print("Array after reversing: ");
-        for (int num : arr) {
-            System.out.print(num + " ");
+        // Access element
+        System.out.print("Enter index to access element: ");
+        int index = sc.nextInt();
+        if (index >= 0 && index < n) {
+            System.out.println("Element at index " + index + " is " + arr[index]);
+        } else {
+            System.out.println("Invalid index");
         }
-        System.out.println();
 
-        // call search function 
-        System.out.print("Enter Element to Search: ");
-        int key = sc.nextInt();
-        System.out.println("Element Found: "+ searchElement(arr, key));
+        // Modify element
+        System.out.print("Enter index to modify: ");
+        int mIndex = sc.nextInt();
+        if (mIndex >= 0 && mIndex < n) {
+            System.out.print("Enter new value: ");
+            arr[mIndex] = sc.nextInt();
+            System.out.println("Element modified successfully");
+        } else {
+            System.out.println("Invalid index");
+        }
 
-        // call Occurences function
-        System.out.print("Enter element to count occurrences: ");
-        int elementToCount = sc.nextInt();
-        System.out.println("Occurrences(position) of " + elementToCount + ": " + countOccurences(arr, elementToCount));
-
-
+        // Delete element (by shifting)
+        System.out.print("Enter index to delete element: ");
+        int dIndex = sc.nextInt();
+        if (dIndex >= 0 && dIndex < n) {
+            for (int i = dIndex; i < n - 1; i++) {
+                arr[i] = arr[i + 1];
+            }
+            n--; // reduce size
+            System.out.println("Element deleted successfully");
+        } else {
+            System.out.println("Invalid index");
+        }
         sc.close();
     }
 }

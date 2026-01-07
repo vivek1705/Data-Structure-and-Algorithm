@@ -1,0 +1,8 @@
+# Ignore compiled files
+*.class
+
+# Ignore VS Code settings
+.vscode/
+
+# Ignore temporary files
+tempCodeRunnerFile.java
